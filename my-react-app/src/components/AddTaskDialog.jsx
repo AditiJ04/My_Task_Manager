@@ -10,6 +10,9 @@ import {
 
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 
 const AddTaskDialog = ({
   open,
@@ -20,7 +23,6 @@ const AddTaskDialog = ({
   setDay,
   addTask,
 }) => {
-
   const handleAdd = () => {
     addTask();
     onClose();
@@ -39,12 +41,23 @@ const AddTaskDialog = ({
             onChange={(e) => setText(e.target.value)}
           />
 
-          <TextField
+          {/*<TextField
             label="Day & Time"
             fullWidth
             value={day}
             onChange={(e) => setDay(e.target.value)}
-          />
+          />*/}
+
+          <LocalizationProvider dateAdapter={AdapterDayjs}>
+            <DateTimePicker
+              label="Select Date & Time"
+              value={day}
+              onChange={(newValue) => setDay(newValue)}
+              slotProps={{
+                textField: { fullWidth: true },
+              }}
+            />
+          </LocalizationProvider>
         </Stack>
       </DialogContent>
 
@@ -58,11 +71,7 @@ const AddTaskDialog = ({
           Cancel
         </Button>
 
-        <Button
-          startIcon={<AddIcon />}
-          variant="contained"
-          onClick={handleAdd}
-        >
+        <Button startIcon={<AddIcon />} variant="contained" onClick={handleAdd}>
           Add
         </Button>
       </DialogActions>
